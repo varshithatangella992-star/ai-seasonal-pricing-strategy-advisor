@@ -1,0 +1,6 @@
+{
+  "name": "AI Seasonal Pricing Strategy Advisor",
+  "description": "AI-powered seasonal pricing strategy advisor for Manivtha Tours & Travels, featuring dynamic analytics, strategy generator, and historic reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

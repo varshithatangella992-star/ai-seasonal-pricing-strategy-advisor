@@ -1,0 +1,115 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account details",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "role": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["email", "role"]
+    },
+    "PricingHistory": {
+      "title": "Pricing History",
+      "description": "Saved seasonal pricing strategy predictions",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string" },
+        "month": { "type": "string" },
+        "vehicleType": { "type": "string" },
+        "bookings": { "type": "number" },
+        "averagePrice": { "type": "number" },
+        "competitorPrice": { "type": "number" },
+        "fuelCost": { "type": "number" },
+        "driverCost": { "type": "number" },
+        "specialEvents": { "type": "string" },
+        "weatherCondition": { "type": "string" },
+        "additionalNotes": { "type": "string" },
+        "demand": { "type": "string" },
+        "season": { "type": "string" },
+        "suggestedPrice": { "type": "number" },
+        "priceIncrease": { "type": "string" },
+        "expectedRevenue": { "type": "string" },
+        "occupancy": { "type": "string" },
+        "recommendations": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "marketing": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "risks": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "confidenceScore": { "type": "number" }
+      },
+      "required": [
+        "userId",
+        "date",
+        "month",
+        "vehicleType",
+        "bookings",
+        "averagePrice",
+        "competitorPrice",
+        "fuelCost",
+        "driverCost",
+        "specialEvents",
+        "weatherCondition",
+        "demand",
+        "season",
+        "suggestedPrice",
+        "expectedRevenue"
+      ]
+    },
+    "Analytics": {
+      "title": "Analytics Summary",
+      "description": "Aggregated stats for the dashboard",
+      "type": "object",
+      "properties": {
+        "totalRequests": { "type": "number" },
+        "averagePrice": { "type": "number" },
+        "highestRevenue": { "type": "number" },
+        "mostPopularVehicle": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["totalRequests", "averagePrice", "highestRevenue", "mostPopularVehicle"]
+    },
+    "Feedback": {
+      "title": "User Feedback",
+      "description": "Feedback messages submitted by users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "message": { "type": "string" },
+        "rating": { "type": "number" },
+        "vehicleType": { "type": "string" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["userId", "email", "message", "rating", "vehicleType", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Registered app users"
+    },
+    "/pricing_history/{historyId}": {
+      "schema": "PricingHistory",
+      "description": "Saved seasonal pricing analyses"
+    },
+    "/analytics/{analyticsId}": {
+      "schema": "Analytics",
+      "description": "Aggregated pricing metrics"
+    },
+    "/feedback/{feedbackId}": {
+      "schema": "Feedback",
+      "description": "User feedback messages"
+    }
+  }
+}
